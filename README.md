@@ -2,6 +2,12 @@
 
 [Open the live Streamlit dashboard](https://insurepredict-aryan.streamlit.app/)
 
+## Academic analysis
+
+[Read the executed notebook](notebooks/insurance_analysis.ipynb) for the data audit, IQR fences, exploratory plots, feature comparison, tuning grid, residuals and subgroup analysis. [Test predictions](outputs/prediction_results.csv) contain 268 rows. [Model comparison](outputs/model_comparison.csv) reports fold averages and [permutation importance](outputs/feature_importance.csv) reports the change in test RMSE.
+
+After the Windows setup below, run `.\.venv\Scripts\python -m pip install -r notebooks/requirements.txt`. Open the notebook in VS Code with the Jupyter extension, select the project's Python 3.13 environment and choose **Run All**. It retrains in a temporary directory and checks all three CSVs against the repository. The deployed pipeline stays untouched. Notebook packages are separate from Cloud dependencies.
+
 Project 18 • Estimate billed charges from age, recorded sex, BMI, dependents, smoking and US region. This educational Streamlit / Plotly dashboard treats charges as annual USD for illustration. The source does not establish a billing period or currency. Monthly estimates divide by 12. Do not use for quotes, coverage or medical decisions.
 
 ## Run from the repository root

@@ -44,6 +44,8 @@ if page=="Overview":
     chart(px.scatter(d,x="age",y="charges",color="smoker",opacity=.65,labels=labels,title="Charges by age and smoking status"))
     cards({"Selected model":m["model"],"Test RMSE":f"${t['RMSE']:,.0f}","Test R²":round(t["R2"],3)})
     st.caption("Medical Cost Personal Dataset • 1,338 rows before removing one exact repeat.")
+    st.link_button("View the executed analysis notebook",
+                   "https://github.com/aryansingh1013/Medical-Insurance-Cost-Prediction/blob/main/notebooks/insurance_analysis.ipynb")
 elif page=="Predict":
     with st.form("estimate"):
         a,b = st.columns(2)
@@ -82,6 +84,14 @@ elif page=="Analytics":
         st.info("Expand your filters to include records.")
         st.stop()
     st.write(f"{len(f)} records · Mean USD {f.charges.mean():,.0f} · Median USD {f.charges.median():,.0f}")
+    with st.expander("Outliers in the selected records"):
+        numeric = f.select_dtypes("number")
+        q1, q3 = numeric.quantile(.25), numeric.quantile(.75)
+        margin = 1.5 * (q3 - q1)
+        outside = numeric.lt(q1 - margin) | numeric.gt(q3 + margin)
+        st.dataframe(pd.DataFrame({"Lower fence": q1 - margin, "Upper fence": q3 + margin,
+                                   "Flagged": outside.sum()}).round(2))
+        st.caption("Fences extend 1.5 interquartile ranges beyond each quartile. All observations remain in the analysis.")
     for k in ["charges","age","bmi"]:
         chart(px.histogram(f,x=k,labels=labels,title=labels[k]+" distribution").update_yaxes(title="Records"))
     for k in ["smoker","children","bmi","age"]:
@@ -101,6 +111,12 @@ else:
     st.write(f"{m['model']} had the lowest initial five-fold RMSE. Grid search moved it from {m['before']:,.0f} to {m['after']:,.0f}. Training RMSE was {m['train_rmse']:,.0f}.")
     st.caption("MAPE is a percentage. MSE is in squared dollars. Similar training and validation RMSE suggest limited overfitting.")
     st.subheader("Five-fold training comparison")
+    st.caption("Extended inputs add age group, BMI category and BMI × smoking indicator.")
+    with st.expander("Selected parameters and error distribution"):
+        st.json(m["params"])
+        st.write(f"Median absolute error was USD {p.absolute_error.median():,.0f}. "
+                 f"The largest miss was USD {p.absolute_error.max():,.0f}. "
+                 "A few large errors raise RMSE because it squares each miss.")
     st.dataframe(c.round(3),hide_index=True)
     c["Features"] = c.Engineered.map({True:"Extended",False:"Original"})
     for k in ["RMSE","R2"]:
