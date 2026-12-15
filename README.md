@@ -1,5 +1,7 @@
 # InsurePredict – Medical Insurance Cost Prediction Using Machine Learning
 
+[Open the live Streamlit dashboard](https://insurepredict-aryan.streamlit.app/)
+
 Project 18 • Estimate billed charges from age, recorded sex, BMI, dependents, smoking and US region. This educational Streamlit / Plotly dashboard treats charges as annual USD for illustration. The source does not establish a billing period or currency. Monthly estimates divide by 12. Do not use for quotes, coverage or medical decisions.
 
 ## Run from the repository root

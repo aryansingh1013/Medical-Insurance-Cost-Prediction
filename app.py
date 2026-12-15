@@ -81,7 +81,7 @@ elif page=="Analytics":
     if f.empty:
         st.info("Expand your filters to include records.")
         st.stop()
-    st.write(f"{len(f)} records · Mean ${f.charges.mean():,.0f} · Median ${f.charges.median():,.0f}")
+    st.write(f"{len(f)} records · Mean USD {f.charges.mean():,.0f} · Median USD {f.charges.median():,.0f}")
     for k in ["charges","age","bmi"]:
         chart(px.histogram(f,x=k,labels=labels,title=labels[k]+" distribution").update_yaxes(title="Records"))
     for k in ["smoker","children","bmi","age"]:
@@ -89,7 +89,7 @@ elif page=="Analytics":
         if k in ["age","bmi"]:
             chart(px.scatter(f,x=k,y="charges",color="smoker",labels=labels,title=labels[k]+" and charges"))
         else:
-            st.write("Mean charges by group · "+" · ".join(f"{g} ${v:,.0f}" for g,v in f.groupby(k).charges.mean().items()))
+            st.write("Mean charges by group (USD) · "+" · ".join(f"{g} → {v:,.0f}" for g,v in f.groupby(k).charges.mean().items()))
     chart(px.imshow(f.corr(numeric_only=True),text_auto=".2f",zmin=-1,zmax=1,color_continuous_scale="RdBu",title="Pearson correlations"))
     reg = f.groupby("region",as_index=False).charges.mean().sort_values("charges")
     chart(px.bar(reg,x="region",y="charges",labels=labels,title="Mean charges by region"))
