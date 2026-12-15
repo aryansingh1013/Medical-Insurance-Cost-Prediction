@@ -1,0 +1,32 @@
+.stMainBlockContainer {max-width:1250px;padding:4.6rem 5% 4rem}
+[data-testid=stSidebar] {background:#102b40}
+[data-testid=stSidebar] :is(h2,p,button) {color:#f1fbff}
+[data-testid=stSidebar] [data-testid=stCaptionContainer] p {color:#b4ccda;font-size:.82rem}
+[data-testid=stSidebar] h2 {font-size:1.55rem;padding-bottom:0}
+[data-testid=stSidebar] [data-testid=stIconMaterial] {color:#63dfcb}
+[data-testid=stSidebar] [role=radiogroup] {gap:.4rem;margin-top:1.2rem}
+[data-testid=stSidebar] [role=radiogroup] label {width:100%;padding:.8rem 1rem;border-radius:9px;transition:background .15s}
+[data-testid=stSidebar] label:hover {background:#193d54}
+[data-testid=stSidebar] label:has(input:checked) {background:#175161;box-shadow:inset 3px 0 #62ddca}
+[data-testid=stSidebar] label:focus-within {outline:2px solid #62ddca}
+[data-testid=stSidebar] label>div:first-child {position:absolute;opacity:0}
+[data-testid=stSidebar] label p {font-weight:550}
+.eyebrow {font-size:.74rem;letter-spacing:.14em;font-weight:750;color:#08716d}
+.stMain h1 {letter-spacing:-.04em;font-size:clamp(1.85rem,3.4vw,2.7rem);padding:0}
+.stMain h3 {font-size:1.22rem;letter-spacing:-.025em}
+[class*="st-key-metrics_"] {background:#edf7f6;padding:1.25rem 1.45rem;border-radius:14px;margin:.45rem 0}
+[data-testid=stMetricValue] {font-size:clamp(1.25rem,2.05vw,1.85rem);font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+[data-testid=stMetricLabel] p {color:#42636d}
+[data-testid=stForm] {padding:1.5rem;border:1px solid #d6e4ea;border-radius:15px}
+.stMain button {border-radius:9px;min-height:2.7rem}
+.barlabel {display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:.4rem}
+.track,.track div {height:9px;border-radius:8px;background:#e9eff2}
+@media(max-width:760px){
+.stMainBlockContainer {padding:4rem 1rem 3rem}
+[class*="st-key-metrics_"] {padding:1rem}
+[class*="st-key-metrics_"] [data-testid=stColumn] {min-width:44%!important;width:44%!important;flex:1 1 44%!important}
+[data-testid=stForm] {padding:1rem}
+}
+[data-testid=stSidebar] [data-testid=stCaptionContainer] {opacity:1;color:#c3d9e6}
+[data-testid=stSidebar] hr {border-color:#35546a}
+.stMain [data-testid=stCaptionContainer] {color:#476174;opacity:1}
